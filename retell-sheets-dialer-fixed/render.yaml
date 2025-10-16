@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: retell-sheets-dialer
+    env: node
+    plan: starter
+    buildCommand: pnpm install && pnpm run build
+    startCommand: node dist/index.js
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20.15.1"
+      - key: RETELL_API_KEY
+        sync: false
+      - key: RETELL_AGENT_ID
+        sync: false
+      - key: RETELL_WEBHOOK_URL
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        value: "+447478482030"
+      - key: LEADS_SPREADSHEET_ID
+        value: "104Njp2HjRAD-8kd7BubsQguYqjxYXFTQPk8wWu-6JEU"
+      - key: LEADS_SHEET
+        value: "retall AI"
+      - key: RESULTS_SPREADSHEET_ID
+        value: "1msHkkYuUX_BC2s-A61brdiSplrGDB9MwdU1VfL496sI"
+      - key: RESULTS_SHEET
+        value: "canada syndey"
+      - key: GOOGLE_CLIENT_EMAIL
+        sync: false
+      - key: GOOGLE_PRIVATE_KEY
+        sync: false
+      - key: COST_TWILIO_PER_MIN
+        value: "0.009"
+      - key: COST_RETELL_PER_MIN
+        value: "0.050"
+      - key: REVENUE_PER_MIN
+        value: "0.33"
+      - key: PORT
+        value: "3000"
